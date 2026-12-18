@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+<article>
+  <div style="display:flex; gap:1rem; align-items:center">
+    {{ m.avatar(user.display_name, (oshis | selectattr("is_main") | map(attribute="color") | first), big=true) }}
+    <div>
+      <h3 style="margin:0">{{ user.display_name }}</h3>
+      <span class="muted">@{{ user.handle }} ・ {{ user.created_at.strftime("%Y年%m月") }}から利用</span>
+    </div>
+  </div>
+  {% if user.bio %}<p style="margin-top:.8rem">{{ user.bio }}</p>{% endif %}
+  <p>
+    {% for o in oshis %}
+    <a class="tag" href="/oshis/{{ o.oshi_id }}" style="background: {{ o.color }}">{% if o.is_main %}⭐ {% endif %}{{ o.name }}</a>
+    {% else %}<span class="muted">推しはまだ登録されていません</span>{% endfor %}
+  </p>
+  {{ m.follow_box(user, me) }}
+</article>
+<div class="tabs">
+  <a href="?tab=posts" {% if tab == "posts" %}aria-current="page"{% endif %}>投稿</a>
+  <a href="?tab=likes" {% if tab == "likes" %}aria-current="page"{% endif %}>いいね</a>
+  <a href="?tab=following" {% if tab == "following" %}aria-current="page"{% endif %}>フォロー中</a>
+  <a href="?tab=followers" {% if tab == "followers" %}aria-current="page"{% endif %}>フォロワー</a>
+</div>
+{% if tab in ("following", "followers") %}
+  {% for u in people %}
+  <div class="row">
+    {{ m.avatar(u.display_name, None) }}
+    <div class="grow"><a href="/users/{{ u.handle }}"><strong>{{ u.display_name }}</strong></a> <span class="muted">@{{ u.handle }}</span><br>
+      <span class="muted">{{ u.bio or "" }}</span></div>
+  </div>
+  {% else %}<p class="muted">まだいません。</p>{% endfor %}
+{% else %}
+  {% for p in posts %}{{ m.post_card(p, me) }}{% else %}<p class="muted">まだ投稿がありません。</p>{% endfor %}
+{% endif %}
+{% endblock %}

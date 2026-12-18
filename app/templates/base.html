@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>推し活ひろば</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.pink.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js"></script>
+  <style>
+    .container { max-width: 760px; }
+    header nav { border-bottom: 1px solid var(--pico-muted-border-color); margin-bottom: 1rem; }
+    .brand { font-size: 1.3rem; color: var(--pico-primary); font-weight: bold; text-decoration: none; }
+    .avatar { display: inline-flex; align-items: center; justify-content: center; flex: none;
+              width: 2.6rem; height: 2.6rem; border-radius: 50%; color: #fff; font-weight: bold;
+              background: #999; border: 3px solid #ddd; }
+    .avatar.big { width: 4.5rem; height: 4.5rem; font-size: 1.8rem; }
+    .post { display: flex; gap: .8rem; padding: .9rem 0; margin: 0; box-shadow: none; background: none;
+            border-bottom: 1px solid var(--pico-muted-border-color); border-radius: 0; }
+    .post.current { background: #fdf2f6; }
+    .replies { margin-left: 1.3rem; padding-left: 1rem; border-left: 2px solid #f5c2d4; }
+    .replies .post { padding: .6rem 0; }
+    .replies .avatar { width: 2.1rem; height: 2.1rem; font-size: .9rem; }
+    .replies.flat { margin-left: 0; padding-left: 0; border-left: none; }
+    .post .content { flex: 1; min-width: 0; }
+    .post .meta { font-size: .85rem; color: var(--pico-muted-color); }
+    .post .meta a { color: inherit; }
+    .post .body { margin: .2rem 0 .4rem; overflow-wrap: anywhere; }
+    .actions { display: flex; gap: 1.2rem; align-items: center; font-size: .9rem; }
+    .actions button, .actions a { background: none; border: none; padding: 0; margin: 0;
+                                  color: var(--pico-muted-color); cursor: pointer; text-decoration: none; }
+    .actions .liked { color: #e11d48; font-weight: bold; }
+    .tag { display: inline-block; padding: 0 .5rem; border-radius: 1rem; font-size: .75rem; color: #fff !important;
+           text-decoration: none !important; white-space: nowrap; }
+    .post a, .row a, .stats a { text-decoration: none; }
+    .tabs { display: flex; gap: .3rem; margin: 1rem 0 .5rem; flex-wrap: wrap; }
+    .tabs a { padding: .3rem .9rem; border-radius: 2rem; text-decoration: none; border: 1px solid var(--pico-muted-border-color); }
+    .tabs a[aria-current] { background: var(--pico-primary); color: #fff; border-color: var(--pico-primary); }
+    .msg { padding: .6rem 1rem; border-radius: .4rem; background: #fde2e7; }
+    .counter { font-size: .8rem; color: var(--pico-muted-color); }
+    .stats { display: flex; gap: 1.2rem; font-size: .9rem; }
+    .row { display: flex; gap: .8rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--pico-muted-border-color); }
+    .row .grow { flex: 1; min-width: 0; }
+    .muted { color: var(--pico-muted-color); font-size: .85rem; }
+    .compose textarea { margin-bottom: .3rem; }
+    .compose footer { display: flex; gap: .6rem; align-items: center; }
+    .compose footer select { margin: 0; width: auto; flex: 1; }
+    .compose footer button { margin: 0; width: auto; }
+    .oshi-card { border-left: .5rem solid; }
+    button.small { padding: .25rem .9rem; font-size: .85rem; margin: 0; width: auto; }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul><li><a class="brand" href="/">推し活ひろば</a></li></ul>
+      {% if me %}
+      <ul>
+        <li><a href="/">ホーム</a></li>
+        <li><a href="/explore">見つける</a></li>
+        <li><a href="/oshis">推し</a></li>
+        <li><a href="/notifications">通知</a></li>
+        <li><a href="/users/{{ me.handle }}">プロフィール</a></li>
+        <li><form method="post" action="/logout" style="margin:0"><button class="small outline secondary">ログアウト</button></form></li>
+      </ul>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="container" id="main">
+    {% block content %}
+    {% if db_error %}
+    <h2>データベースに接続できません</h2>
+    <p class="msg">{{ db_error }}</p>
+    <p>MySQLが起動しているか、接続設定（環境変数 <code>MYSQL_PASSWORD</code> など）が正しいかを確認してください。テーブルがない場合は、正解例の <code>schema.sql</code> でテーブルを作成し、<code>demo_data.sql</code> でデータを入れてから再読み込みしてください。</p>
+    {% endif %}
+    {% endblock %}
+  </main>
+</body>
+</html>

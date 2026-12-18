@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+{{ m.compose(oshis, "/?tab=" ~ tab) }}
+<div class="tabs">
+  <a href="/?tab=following" {% if tab == "following" %}aria-current="page"{% endif %}>フォロー中</a>
+  <a href="/?tab=all" {% if tab == "all" %}aria-current="page"{% endif %}>みんな</a>
+</div>
+<section id="timeline">
+  {% for t in threads %}{{ m.thread(t, me) }}{% else %}
+  <p class="muted">まだ投稿がありません。「見つける」から気になる人をフォローしてみよう。</p>
+  {% endfor %}
+</section>
+{% endblock %}

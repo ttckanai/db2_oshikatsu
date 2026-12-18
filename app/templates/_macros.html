@@ -1,0 +1,142 @@
+{# 画面の部品。htmxの部分更新では、ここのマクロ1つだけを返す #}
+
+{% macro avatar(name, color, big=false) -%}
+<span class="avatar{% if big %} big{% endif %}" style="background: {{ color or '#9ca3af' }}; border-color: {{ color or '#d1d5db' }}33">{{ name[:1] }}</span>
+{%- endmacro %}
+
+{% macro like_button(post) -%}
+<button hx-post="/posts/{{ post.post_id }}/like" hx-swap="outerHTML" class="{% if post.liked %}liked{% endif %}">
+  {% if post.liked %}♥{% else %}♡{% endif %} {{ post.like_count }}
+</button>
+{%- endmacro %}
+
+{% macro post_card(post, me, nested=false, highlight=false, delete_target=None) -%}
+<article class="post{% if highlight %} current{% endif %}" id="post-{{ post.post_id }}">
+  <a href="/users/{{ post.handle }}">{{ avatar(post.display_name, post.main_color) }}</a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="/users/{{ post.handle }}">{{ post.display_name }}</a></strong>
+      @{{ post.handle }} ・ <a href="/posts/{{ post.post_id }}">{{ post.created_at | ago }}</a>
+      {% if post.oshi_name %}
+      <a class="tag" href="/oshis/{{ post.oshi_id }}" style="background: {{ post.oshi_color }}">{{ post.oshi_name }}</a>
+      {% endif %}
+    </div>
+    {% if post.reply_to_handle and not nested %}
+    <div class="meta">↩ <a href="/posts/{{ post.reply_to_post_id }}">@{{ post.reply_to_handle }} への返信</a></div>
+    {% endif %}
+    <div class="body">{{ post.body | rich }}</div>
+    <div class="actions">
+      {{ like_button(post) }}
+      <a href="/posts/{{ post.post_id }}">💬 {{ post.reply_count }}</a>
+      {% if post.user_id == me.user_id %}
+      <button hx-delete="/posts/{{ post.post_id }}" hx-target="{{ delete_target or '#post-' ~ post.post_id }}" hx-swap="outerHTML"
+              hx-confirm="この投稿を削除しますか？返信やいいねも消えます。">削除</button>
+      {% endif %}
+    </div>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro thread(node, me, depth=0, current=None) -%}
+{# 投稿と、その返信を1段ずつ右に下げて表示する（返信への返信も同じマクロで再帰的に表示） #}
+<div class="thread" id="thread-{{ node.post.post_id }}">
+  {{ post_card(node.post, me, nested=depth > 0, highlight=node.post.post_id == current,
+               delete_target="#thread-" ~ node.post.post_id) }}
+  {% if node.children %}
+  <div class="replies{% if depth >= 3 %} flat{% endif %}">
+    {% for child in node.children %}{{ thread(child, me, depth + 1, current) }}{% endfor %}
+  </div>
+  {% endif %}
+</div>
+{%- endmacro %}
+
+{% macro compose(oshis, next_url, reply_to=None, placeholder="推しの話をしよう") -%}
+<form class="compose" method="post" action="/posts" hx-post="/posts" hx-target="#main" hx-select="#main" hx-swap="outerHTML">
+  <textarea name="body" rows="3" maxlength="280" required placeholder="{{ placeholder }}"
+            oninput="this.form.querySelector('.counter').textContent = this.value.length + ' / 280'"></textarea>
+  <input type="hidden" name="next_url" value="{{ next_url }}">
+  {% if reply_to %}<input type="hidden" name="reply_to" value="{{ reply_to }}">{% endif %}
+  <footer>
+    <select name="oshi_id" aria-label="推しタグ">
+      <option value="">推しタグなし</option>
+      {% for o in oshis %}<option value="{{ o.oshi_id }}">{{ o.name }}</option>{% endfor %}
+    </select>
+    <span class="counter">0 / 280</span>
+    <button type="submit">{% if reply_to %}返信{% else %}投稿{% endif %}</button>
+  </footer>
+</form>
+{%- endmacro %}
+
+{% macro follow_box(user, me) -%}
+<div id="follow-box">
+  <div class="stats">
+    <a href="/users/{{ user.handle }}?tab=posts"><strong>{{ user.post_count }}</strong> 投稿</a>
+    <a href="/users/{{ user.handle }}?tab=following"><strong>{{ user.following_count }}</strong> フォロー中</a>
+    <a href="/users/{{ user.handle }}?tab=followers"><strong>{{ user.follower_count }}</strong> フォロワー</a>
+    {% if user.follows_me and user.user_id != me.user_id %}<span class="muted">フォローされています</span>{% endif %}
+  </div>
+  {% if user.user_id != me.user_id %}
+  <button class="small {% if user.followed %}outline{% endif %}" style="margin-top:.6rem"
+          hx-post="/users/{{ user.handle }}/follow" hx-target="#follow-box" hx-swap="outerHTML">
+    {% if user.followed %}フォロー中{% else %}フォローする{% endif %}
+  </button>
+  {% endif %}
+</div>
+{%- endmacro %}
+
+{% macro oshi_box(oshi, today) -%}
+<div id="oshi-box">
+  <p><strong>{{ oshi.fan_count }}</strong> 人が推しています</p>
+  {% if oshi.since %}
+  <p>{% if oshi.is_main %}⭐ 最推し・{% endif %}推して {{ (today - oshi.since).days }} 日目（{{ oshi.since }}〜）</p>
+  <div style="display:flex; gap:.5rem">
+    {% if not oshi.is_main %}
+    <button class="small" hx-post="/oshis/{{ oshi.oshi_id }}/main" hx-target="#oshi-box" hx-swap="outerHTML">最推しにする</button>
+    {% endif %}
+    <button class="small outline secondary" hx-post="/oshis/{{ oshi.oshi_id }}/toggle" hx-target="#oshi-box" hx-swap="outerHTML"
+            hx-confirm="推しから外しますか？">推しから外す</button>
+  </div>
+  {% else %}
+  <button class="small" hx-post="/oshis/{{ oshi.oshi_id }}/toggle" hx-target="#oshi-box" hx-swap="outerHTML">推しに登録する</button>
+  {% endif %}
+</div>
+{%- endmacro %}
+
+{% macro oshi_picker(label="推しの名前", required=false) -%}
+{# 名前を入力するたびに候補（/oshis/suggest）を取得し、すぐ下に表示する #}
+<div class="oshi-picker">
+  <label>{{ label }}
+    <input name="oshi_name" maxlength="50" autocomplete="off" {% if required %}required{% endif %}
+           placeholder="例：星宮ルナ"
+           hx-get="/oshis/suggest" hx-trigger="input changed delay:300ms" hx-target="next .suggest">
+  </label>
+  <div class="suggest"></div>
+</div>
+{%- endmacro %}
+
+{% macro oshi_suggest(name, matches, exact, categories) -%}
+{% if exact %}
+<p class="muted">✓ 登録済みの推し「{{ exact.name }}」（{{ exact.category }}）を選びます。</p>
+{% elif name %}
+  {% if matches %}
+  <p class="muted" style="margin-bottom:.3rem">もしかして：</p>
+  <div style="display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.6rem">
+    {% for o in matches %}
+    <button type="button" class="small outline" data-name="{{ o.name }}"
+            onclick="const i = this.closest('.oshi-picker').querySelector('input'); i.value = this.dataset.name; htmx.trigger(i, 'input')">
+      <span style="color: {{ o.color }}">●</span> {{ o.name }}（ファン{{ o.fan_count }}人）
+    </button>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <p class="muted" style="margin-bottom:.3rem">「{{ name }}」はまだ登録されていません。新しい推しとして登録します。</p>
+  <div class="grid">
+    <label>カテゴリ
+      <select name="new_category" required>
+        {% for c in categories %}<option>{{ c }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>イメージカラー<input type="color" name="new_color" value="#ff4fa3"></label>
+  </div>
+{% endif %}
+{%- endmacro %}

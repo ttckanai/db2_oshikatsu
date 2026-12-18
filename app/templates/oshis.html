@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+<h2>推しを探す</h2>
+{% if error %}<p class="msg">{{ error }}</p>{% endif %}
+<details {% if error %}open{% endif %}>
+  <summary role="button" class="outline">推しを追加する</summary>
+  <form method="post" action="/oshis">
+    {{ m.oshi_picker(required=true) }}
+    <button type="submit">推しに追加</button>
+  </form>
+</details>
+<div class="tabs">
+  <a href="/oshis" {% if not category %}aria-current="page"{% endif %}>すべて</a>
+  {% for c in categories %}
+  <a href="/oshis?category={{ c }}" {% if c == category %}aria-current="page"{% endif %}>{{ c }}</a>
+  {% endfor %}
+</div>
+<p class="muted">推している人の多い順。「今週」は直近7日間に推しタグ付きで投稿された件数。</p>
+{% for o in oshis %}
+<article class="oshi-card" style="border-left-color: {{ o.color }}; padding: .8rem 1rem; margin-bottom: .8rem">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem">
+    <div>
+      <a href="/oshis/{{ o.oshi_id }}"><strong>{{ loop.index }}. {{ o.name }}</strong></a>
+      {% if o.is_mine %}<span class="tag" style="background:{{ o.color }}">推し</span>{% endif %}<br>
+      <span class="muted">{{ o.category }}{% if o.group_name %} ・ {{ o.group_name }}{% endif %}</span>
+    </div>
+    <div class="muted" style="text-align:right; white-space:nowrap">ファン {{ o.fan_count }} 人<br>今週 {{ o.week_posts }} 投稿</div>
+  </div>
+</article>
+{% else %}<p class="muted">該当する推しはいません。</p>{% endfor %}
+{% endblock %}

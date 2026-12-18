@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+<article class="oshi-card" style="border-left-color: {{ oshi.color }}">
+  <hgroup>
+    <h2 style="color: {{ oshi.color }}">{{ oshi.name }}</h2>
+    <p>{{ oshi.category }}{% if oshi.group_name %} ・ {{ oshi.group_name }}{% endif %}</p>
+  </hgroup>
+  {% if oshi.description %}<p>{{ oshi.description }}</p>{% endif %}
+  <p class="muted">@{{ oshi.creator_handle }} さんが {{ oshi.created_at.strftime("%Y-%m-%d") }} に登録</p>
+  {{ m.oshi_box(oshi, today) }}
+</article>
+<details>
+  <summary>この推しのファン（{{ fans | length }}人）</summary>
+  {% for f in fans %}
+  <div class="row">
+    <div class="grow"><a href="/users/{{ f.handle }}">{{ f.display_name }}</a> <span class="muted">@{{ f.handle }}</span></div>
+    <span class="muted">{% if f.is_main %}⭐ 最推し・{% endif %}{{ f.since }}〜</span>
+  </div>
+  {% endfor %}
+</details>
+<h4>「{{ oshi.name }}」タグの投稿</h4>
+{% for p in posts %}{{ m.post_card(p, me) }}{% else %}<p class="muted">まだ投稿がありません。</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>通知</h2>
+{% for n in items %}
+<div class="row">
+  <span style="font-size:1.3rem">{% if n.kind == "like" %}♥{% elif n.kind == "follow" %}👤{% else %}💬{% endif %}</span>
+  <div class="grow">
+    <a href="/users/{{ n.handle }}"><strong>{{ n.display_name }}</strong></a> さんが
+    {% if n.kind == "like" %}あなたの投稿にいいねしました
+    {% elif n.kind == "follow" %}あなたをフォローしました
+    {% else %}返信しました{% endif %}
+    {% if n.body %}<br><a class="muted" href="/posts/{{ n.post_id }}">{{ n.body[:60] }}{% if n.body | length > 60 %}…{% endif %}</a>{% endif %}
+  </div>
+  <span class="muted" style="white-space:nowrap">{{ n.created_at | ago }}</span>
+</div>
+{% else %}<p class="muted">通知はまだありません。</p>{% endfor %}
+{% endblock %}

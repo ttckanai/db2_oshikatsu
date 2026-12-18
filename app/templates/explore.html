@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+{# 入力のたびに検索結果（#results）だけを差し替える #}
+<input type="search" name="q" value="{{ q }}" placeholder="キーワード、または #タグ で検索"
+       hx-get="/explore" hx-trigger="input changed delay:400ms, search"
+       hx-target="#results" hx-select="#results" hx-swap="outerHTML" hx-push-url="true">
+<section id="results">
+  {% if q %}
+  <h4>「{{ q }}」の検索結果 {{ results | length }} 件</h4>
+  {% for p in results %}{{ m.post_card(p, me) }}{% else %}<p class="muted">見つかりませんでした。</p>{% endfor %}
+  <hr>
+  {% endif %}
+</section>
+<div class="grid">
+  <section>
+    <h4>トレンド（24時間）</h4>
+    {% for t in trends %}
+    <div class="row">
+      <span class="muted">{{ loop.index }}</span>
+      <div class="grow"><a href="/explore?q=%23{{ t.name }}">#{{ t.name }}</a></div>
+      <span class="muted">{{ t.post_count }} 件</span>
+    </div>
+    {% else %}<p class="muted">直近24時間のタグ付き投稿はありません。</p>{% endfor %}
+  </section>
+  <section>
+    <h4>同じ推しのファン</h4>
+    {% for s in suggestions %}
+    <div class="row">
+      <div class="grow"><a href="/users/{{ s.handle }}"><strong>{{ s.display_name }}</strong></a>
+        <span class="muted">@{{ s.handle }}</span><br><span class="muted">共通の推し：{{ s.common_oshis }}</span></div>
+    </div>
+    {% else %}<p class="muted">おすすめできるユーザーはいません。推しを登録してみよう。</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

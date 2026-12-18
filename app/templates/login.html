@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+<hgroup>
+  <h2>推し活ひろばへようこそ</h2>
+  <p>推しの話でつながるSNS</p>
+</hgroup>
+{% if error %}<p class="msg">{{ error }}</p>{% endif %}
+<div class="grid">
+  <article>
+    <h3>ログイン</h3>
+    <p class="muted">授業用の簡易ログインです（パスワードなし）。</p>
+    <form method="post" action="/login">
+      <select name="user_id" required>
+        {% for u in users %}<option value="{{ u.user_id }}">{{ u.display_name }}（@{{ u.handle }}）</option>{% endfor %}
+      </select>
+      <button type="submit">ログイン</button>
+    </form>
+  </article>
+  <article>
+    <h3>新規登録</h3>
+    <form method="post" action="/register">
+      <label>ユーザー名（半角英数字と_、3〜20文字）
+        <input name="handle" required pattern="[A-Za-z0-9_]{3,20}" placeholder="oshi_love"></label>
+      <label>表示名（30文字以内）<input name="display_name" required maxlength="30"></label>
+      <label>自己紹介（160文字以内）<textarea name="bio" maxlength="160" rows="2"></textarea></label>
+      {{ m.oshi_picker("最推し（任意。あとで登録してもよい）") }}
+      <button type="submit">登録してはじめる</button>
+    </form>
+  </article>
+</div>
+{% endblock %}

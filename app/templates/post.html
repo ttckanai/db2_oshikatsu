@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+<p><a href="/">← ホームへ</a></p>
+{# この投稿を含むスレッド全体を表示し、この投稿を色付きで示す #}
+{% for t in threads %}{{ m.thread(t, me, current=post.post_id) }}{% endfor %}
+<h4 style="margin-top:1.5rem">@{{ post.handle }} さんの投稿に返信</h4>
+{{ m.compose(oshis, "/posts/" ~ post.post_id, reply_to=post.post_id, placeholder="@" ~ post.handle ~ " に返信") }}
+{% endblock %}
