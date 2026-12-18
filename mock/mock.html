@@ -1,0 +1,2913 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【モック】推し活ひろば</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.pink.min.css">
+    <style>
+    .container { max-width: 760px; }
+    header nav { border-bottom: 1px solid var(--pico-muted-border-color); margin-bottom: 1rem; }
+    .brand { font-size: 1.3rem; color: var(--pico-primary); font-weight: bold; text-decoration: none; }
+    .avatar { display: inline-flex; align-items: center; justify-content: center; flex: none;
+              width: 2.6rem; height: 2.6rem; border-radius: 50%; color: #fff; font-weight: bold;
+              background: #999; border: 3px solid #ddd; }
+    .avatar.big { width: 4.5rem; height: 4.5rem; font-size: 1.8rem; }
+    .post { display: flex; gap: .8rem; padding: .9rem 0; margin: 0; box-shadow: none; background: none;
+            border-bottom: 1px solid var(--pico-muted-border-color); border-radius: 0; }
+    .post.current { background: #fdf2f6; }
+    .replies { margin-left: 1.3rem; padding-left: 1rem; border-left: 2px solid #f5c2d4; }
+    .replies .post { padding: .6rem 0; }
+    .replies .avatar { width: 2.1rem; height: 2.1rem; font-size: .9rem; }
+    .replies.flat { margin-left: 0; padding-left: 0; border-left: none; }
+    .post .content { flex: 1; min-width: 0; }
+    .post .meta { font-size: .85rem; color: var(--pico-muted-color); }
+    .post .meta a { color: inherit; }
+    .post .body { margin: .2rem 0 .4rem; overflow-wrap: anywhere; }
+    .actions { display: flex; gap: 1.2rem; align-items: center; font-size: .9rem; }
+    .actions button, .actions a { background: none; border: none; padding: 0; margin: 0;
+                                  color: var(--pico-muted-color); cursor: pointer; text-decoration: none; }
+    .actions .liked { color: #e11d48; font-weight: bold; }
+    .tag { display: inline-block; padding: 0 .5rem; border-radius: 1rem; font-size: .75rem; color: #fff !important;
+           text-decoration: none !important; white-space: nowrap; }
+    .post a, .row a, .stats a { text-decoration: none; }
+    .tabs { display: flex; gap: .3rem; margin: 1rem 0 .5rem; flex-wrap: wrap; }
+    .tabs a { padding: .3rem .9rem; border-radius: 2rem; text-decoration: none; border: 1px solid var(--pico-muted-border-color); }
+    .tabs a[aria-current] { background: var(--pico-primary); color: #fff; border-color: var(--pico-primary); }
+    .msg { padding: .6rem 1rem; border-radius: .4rem; background: #fde2e7; }
+    .counter { font-size: .8rem; color: var(--pico-muted-color); }
+    .stats { display: flex; gap: 1.2rem; font-size: .9rem; }
+    .row { display: flex; gap: .8rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--pico-muted-border-color); }
+    .row .grow { flex: 1; min-width: 0; }
+    .muted { color: var(--pico-muted-color); font-size: .85rem; }
+    .compose textarea { margin-bottom: .3rem; }
+    .compose footer { display: flex; gap: .6rem; align-items: center; }
+    .compose footer select { margin: 0; width: auto; flex: 1; }
+    .compose footer button { margin: 0; width: auto; }
+    .oshi-card { border-left: .5rem solid; }
+    button.small { padding: .25rem .9rem; font-size: .85rem; margin: 0; width: auto; }
+  </style>
+  <style>
+    .mock-banner { background: #333; color: #fff; text-align: center; padding: .3rem; font-size: .85em; }
+    #toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); background: #333; color: #fff;
+             padding: .5rem 1.2rem; border-radius: 2rem; font-size: .9rem; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="mock-banner">モックアップです。画面の移動と一部の操作ができますが、データは保存されません。</div>
+<header class="container">
+    <nav id="nav-in">
+      <ul><li><a class="brand" href="#home">推し活ひろば</a></li></ul>
+      
+      <ul>
+        <li><a href="#home">ホーム</a></li>
+        <li><a href="#explore">見つける</a></li>
+        <li><a href="#oshis">推し</a></li>
+        <li><a href="#notifications">通知</a></li>
+        <li><a href="#user-yui_a">プロフィール</a></li>
+        <li><a href="#login" class="secondary">ログアウト</a></li>
+      </ul>
+      
+    </nav>
+  </header>
+<main class="container">
+<section id="login" data-page data-logged="0" hidden>
+<!-- ログイン・新規登録 -->
+    
+<hgroup>
+  <h2>推し活ひろばへようこそ</h2>
+  <p>推しの話でつながるSNS</p>
+</hgroup>
+
+<div class="grid">
+  <article>
+    <h3>ログイン</h3>
+    <p class="muted">授業用の簡易ログインです（パスワードなし）。</p>
+    <form>
+      <select name="user_id" required>
+        <option value="1">青山ゆい（@yui_a）</option><option value="2">加藤けんた（@kenta_k）</option><option value="3">森田りょう（@ryo_m）</option><option value="4">小川なな（@nana_o）</option><option value="5">高木はる（@haru_t）</option><option value="6">井上しゅん（@shun_i）</option><option value="7">佐々木とも（@tomo_ttc）</option><option value="8">中野りん（@rin_n）</option>
+      </select>
+      <button type="submit">ログイン</button>
+    </form>
+  </article>
+  <article>
+    <h3>新規登録</h3>
+    <form>
+      <label>ユーザー名（半角英数字と_、3〜20文字）
+        <input name="handle" required pattern="[A-Za-z0-9_]{3,20}" placeholder="oshi_love"></label>
+      <label>表示名（30文字以内）<input name="display_name" required maxlength="30"></label>
+      <label>自己紹介（160文字以内）<textarea name="bio" maxlength="160" rows="2"></textarea></label>
+      
+<div class="oshi-picker">
+  <label>最推し（任意。あとで登録してもよい）
+    <input name="oshi_name" maxlength="50" autocomplete="off" 
+           placeholder="例：星宮ルナ"
+          >
+  </label>
+  <div class="suggest"></div>
+</div>
+      <button type="submit">登録してはじめる</button>
+    </form>
+  </article>
+</div>
+
+  </section>
+<section id="home" data-page data-logged="1" hidden>
+<!-- ホーム（フォロー中） -->
+    
+<form class="compose">
+  <textarea name="body" rows="3" maxlength="280" required placeholder="推しの話をしよう"
+           ></textarea>
+  <input type="hidden" name="next_url" value="/?tab=following">
+  
+  <footer>
+    <select name="oshi_id" aria-label="推しタグ">
+      <option value="">推しタグなし</option>
+      <option value="1">星宮ルナ</option><option value="2">月城アオイ</option>
+    </select>
+    <span class="counter">0 / 280</span>
+    <button type="submit">投稿</button>
+  </footer>
+</form>
+<div class="tabs">
+  <a href="#home" aria-current="page">フォロー中</a>
+  <a href="#home-all" >みんな</a>
+</div>
+<section id="timeline">
+  
+<div class="thread" id="thread-28">
+  <article class="post" id="post-28">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>10分前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">握手会終わった…ルナちゃん名前覚えててくれた😭 <a href="#explore-tag">#握手会</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 5
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-23">
+  <article class="post" id="post-23">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>2時間前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">握手会の整理券ゲット！ <a href="#explore-tag">#握手会</a> <a href="#" data-todo>#ミルキーステラ</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-21">
+  <article class="post" id="post-21">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>3時間前</a>
+      
+    </div>
+    
+    <div class="body">推し活の出費を家計簿アプリで管理し始めた。見たら負け</div>
+    <div class="actions">
+      <button class="">
+  ♡ 4
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article>
+  
+  <div class="replies">
+    
+<div class="thread" id="thread-22">
+  <article class="post" id="post-22">
+  <a href="#" data-todo><span class="avatar" style="background: #FF4FA3; border-color: #FF4FA333">高</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>高木はる</a></strong>
+      @haru_t ・ <a href="#" data-todo>2時間前</a>
+      
+    </div>
+    
+    <div class="body">見たら負けは名言</div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+  </div>
+  
+</div>
+<div class="thread" id="thread-18">
+  <article class="post" id="post-18">
+  <a href="#" data-todo><span class="avatar" style="background: #FF4FA3; border-color: #FF4FA333">小</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>小川なな</a></strong>
+      @nana_o ・ <a href="#" data-todo>6時間前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #FF4FA3">魔法少女リリィ</a>
+      
+    </div>
+    
+    <div class="body">劇場版リリィ、2回目見てきた。最後の変身シーンで毎回泣く <a href="#" data-todo>#リリカルリリィ</a> <a href="#" data-todo>#劇場版</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+    </div>
+  </div>
+</article>
+  
+  <div class="replies">
+    
+<div class="thread" id="thread-19">
+  <article class="post" id="post-19">
+  <a href="#" data-todo><span class="avatar" style="background: #FF4FA3; border-color: #FF4FA333">高</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>高木はる</a></strong>
+      @haru_t ・ <a href="#" data-todo>5時間前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #FF4FA3">魔法少女リリィ</a>
+      
+    </div>
+    
+    <div class="body">ななさんのレポ見て劇場版行きたくなった <a href="#" data-todo>#劇場版</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+  </div>
+  
+</div>
+<div class="thread" id="thread-13">
+  <article class="post" id="post-13">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>9時間前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #3B82F6">月城アオイ</a>
+      
+    </div>
+    
+    <div class="body">アオイちゃんの作詞曲、歌詞カード読みながら聴くと泣ける <a href="#" data-todo>#ミルキーステラ</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-12">
+  <article class="post" id="post-12">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>10時間前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">明日はミルステの握手会！手紙書き終わった <a href="#" data-todo>#ミルキーステラ</a> <a href="#explore-tag">#握手会</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 4
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-9">
+  <article class="post" id="post-9">
+  <a href="#" data-todo><span class="avatar" style="background: #FF4FA3; border-color: #FF4FA333">高</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>高木はる</a></strong>
+      @haru_t ・ <a href="#" data-todo>2日前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #22A06B">朝比奈レン</a>
+      
+    </div>
+    
+    <div class="body">朝比奈レンの舞台、千秋楽おめでとうございます <a href="#" data-todo>#朝比奈レン</a> <a href="#" data-todo>#千秋楽</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-8">
+  <article class="post" id="post-8">
+  <a href="#" data-todo><span class="avatar" style="background: #FF4FA3; border-color: #FF4FA333">高</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>高木はる</a></strong>
+      @haru_t ・ <a href="#" data-todo>2日前</a>
+      
+    </div>
+    
+    <div class="body">今週の推し活予定：月曜配信、水曜舞台、土曜ライブ。体がもうひとつほしい</div>
+    <div class="actions">
+      <button class="">
+  ♡ 0
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-5">
+  <article class="post" id="post-5">
+  <a href="#" data-todo><span class="avatar" style="background: #6B4FBB; border-color: #6B4FBB33">森</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>森田りょう</a></strong>
+      @ryo_m ・ <a href="#" data-todo>4日前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #6B4FBB">Night Owls</a>
+      
+    </div>
+    
+    <div class="body">Night Owlsツアー初日、セトリ最高だった… <a href="#" data-todo>#NightOwlsツアー</a> <a href="#" data-todo>#参戦記録</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 3
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+    </div>
+  </div>
+</article>
+  
+  <div class="replies">
+    
+<div class="thread" id="thread-6">
+  <article class="post" id="post-6">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>3日前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #6B4FBB">Night Owls</a>
+      
+    </div>
+    
+    <div class="body">初日行けた人うらやましい！ <a href="#" data-todo>#NightOwlsツアー</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+  </div>
+  
+</div>
+<div class="thread" id="thread-1">
+  <article class="post" id="post-1">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>6日前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">ミルステ新曲のMV公開！ルナちゃんのソロパートが天才すぎる <a href="#" data-todo>#ミルキーステラ</a> <a href="#" data-todo>#新曲</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 3
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article>
+  
+  <div class="replies">
+    
+<div class="thread" id="thread-2">
+  <article class="post" id="post-2">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>5日前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">わかる、サビ前の表情管理が完璧 <a href="#" data-todo>#ミルキーステラ</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+  </div>
+  
+</div>
+</section>
+
+  </section>
+<section id="home-all" data-page data-logged="1" hidden>
+<!-- ホーム（みんな） -->
+    
+<form class="compose">
+  <textarea name="body" rows="3" maxlength="280" required placeholder="推しの話をしよう"
+           ></textarea>
+  <input type="hidden" name="next_url" value="/?tab=all">
+  
+  <footer>
+    <select name="oshi_id" aria-label="推しタグ">
+      <option value="">推しタグなし</option>
+      <option value="1">星宮ルナ</option><option value="2">月城アオイ</option>
+    </select>
+    <span class="counter">0 / 280</span>
+    <button type="submit">投稿</button>
+  </footer>
+</form>
+<div class="tabs">
+  <a href="#home" >フォロー中</a>
+  <a href="#home-all" aria-current="page">みんな</a>
+</div>
+<section id="timeline">
+  
+<div class="thread" id="thread-28">
+  <article class="post" id="post-28">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>10分前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">握手会終わった…ルナちゃん名前覚えててくれた😭 <a href="#explore-tag">#握手会</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 5
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-27">
+  <article class="post" id="post-27">
+  <a href="#" data-todo><span class="avatar" style="background: #06B6D4; border-color: #06B6D433">中</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>中野りん</a></strong>
+      @rin_n ・ <a href="#" data-todo>30分前</a>
+      
+    </div>
+    
+    <div class="body">推し活ひろば始めました。よろしくお願いします！</div>
+    <div class="actions">
+      <button class="">
+  ♡ 3
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-26">
+  <article class="post" id="post-26">
+  <a href="#" data-todo><span class="avatar" style="background: #6B4FBB; border-color: #6B4FBB33">森</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>森田りょう</a></strong>
+      @ryo_m ・ <a href="#" data-todo>45分前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #6B4FBB">Night Owls</a>
+      
+    </div>
+    
+    <div class="body">Night Owlsの新曲、ラジオで初解禁されるらしい <a href="#" data-todo>#NightOwlsツアー</a> <a href="#" data-todo>#新曲</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-24">
+  <article class="post" id="post-24">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">加</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>加藤けんた</a></strong>
+      @kenta_k ・ <a href="#" data-todo>1時間前</a>
+      
+      <a class="tag" href="#oshi-3" style="background: #FF7A45">狐火こん</a>
+      
+    </div>
+    
+    <div class="body">こん歌枠の新曲、来週配信リリースだって！ <a href="#" data-todo>#こん歌枠</a> <a href="#" data-todo>#新曲</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 4
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+    </div>
+  </div>
+</article>
+  
+  <div class="replies">
+    
+<div class="thread" id="thread-25">
+  <article class="post" id="post-25">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">佐</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>佐々木とも</a></strong>
+      @tomo_ttc ・ <a href="#" data-todo>1時間前</a>
+      
+      <a class="tag" href="#oshi-3" style="background: #FF7A45">狐火こん</a>
+      
+    </div>
+    
+    <div class="body">新曲リリース決定おめでとう！ <a href="#" data-todo>#こん歌枠</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+  </div>
+  
+</div>
+<div class="thread" id="thread-23">
+  <article class="post" id="post-23">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>2時間前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">握手会の整理券ゲット！ <a href="#explore-tag">#握手会</a> <a href="#" data-todo>#ミルキーステラ</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-21">
+  <article class="post" id="post-21">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>3時間前</a>
+      
+    </div>
+    
+    <div class="body">推し活の出費を家計簿アプリで管理し始めた。見たら負け</div>
+    <div class="actions">
+      <button class="">
+  ♡ 4
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article>
+  
+  <div class="replies">
+    
+<div class="thread" id="thread-22">
+  <article class="post" id="post-22">
+  <a href="#" data-todo><span class="avatar" style="background: #FF4FA3; border-color: #FF4FA333">高</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>高木はる</a></strong>
+      @haru_t ・ <a href="#" data-todo>2時間前</a>
+      
+    </div>
+    
+    <div class="body">見たら負けは名言</div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+  </div>
+  
+</div>
+<div class="thread" id="thread-20">
+  <article class="post" id="post-20">
+  <a href="#" data-todo><span class="avatar" style="background: #06B6D4; border-color: #06B6D433">中</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>中野りん</a></strong>
+      @rin_n ・ <a href="#" data-todo>4時間前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #06B6D4">ミュウ</a>
+      
+    </div>
+    
+    <div class="body">ミュウちゃん今日も配信してる！コメント読まれた <a href="#" data-todo>#ミュウ配信</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-18">
+  <article class="post" id="post-18">
+  <a href="#" data-todo><span class="avatar" style="background: #FF4FA3; border-color: #FF4FA333">小</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>小川なな</a></strong>
+      @nana_o ・ <a href="#" data-todo>6時間前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #FF4FA3">魔法少女リリィ</a>
+      
+    </div>
+    
+    <div class="body">劇場版リリィ、2回目見てきた。最後の変身シーンで毎回泣く <a href="#" data-todo>#リリカルリリィ</a> <a href="#" data-todo>#劇場版</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+    </div>
+  </div>
+</article>
+  
+  <div class="replies">
+    
+<div class="thread" id="thread-19">
+  <article class="post" id="post-19">
+  <a href="#" data-todo><span class="avatar" style="background: #FF4FA3; border-color: #FF4FA333">高</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>高木はる</a></strong>
+      @haru_t ・ <a href="#" data-todo>5時間前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #FF4FA3">魔法少女リリィ</a>
+      
+    </div>
+    
+    <div class="body">ななさんのレポ見て劇場版行きたくなった <a href="#" data-todo>#劇場版</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+  </div>
+  
+</div>
+<div class="thread" id="thread-17">
+  <article class="post" id="post-17">
+  <a href="#" data-todo><span class="avatar" style="background: #6B4FBB; border-color: #6B4FBB33">森</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>森田りょう</a></strong>
+      @ryo_m ・ <a href="#" data-todo>7時間前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #6B4FBB">Night Owls</a>
+      
+    </div>
+    
+    <div class="body">ツアー2日目も参戦。アンコールで新曲やった！ <a href="#" data-todo>#NightOwlsツアー</a> <a href="#" data-todo>#参戦記録</a> <a href="#" data-todo>#新曲</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 3
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-14">
+  <article class="post" id="post-14">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">佐</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>佐々木とも</a></strong>
+      @tomo_ttc ・ <a href="#" data-todo>8時間前</a>
+      
+      <a class="tag" href="#oshi-3" style="background: #FF7A45">狐火こん</a>
+      
+    </div>
+    
+    <div class="body">課題終わったのでこんちゃんの配信見ます <a href="#" data-todo>#こん歌枠</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+    </div>
+  </div>
+</article>
+  
+  <div class="replies">
+    
+<div class="thread" id="thread-15">
+  <article class="post" id="post-15">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">加</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>加藤けんた</a></strong>
+      @kenta_k ・ <a href="#post-15">7時間前</a>
+      
+      <a class="tag" href="#oshi-3" style="background: #FF7A45">狐火こん</a>
+      
+    </div>
+    
+    <div class="body"><a href="#" data-todo>@tomo_ttc</a> おつかれさま！今日の歌枠は新曲あるらしいよ</div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#post-15">💬 1</a>
+      
+    </div>
+  </div>
+</article>
+  
+  <div class="replies">
+    
+<div class="thread" id="thread-16">
+  <article class="post" id="post-16">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">佐</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>佐々木とも</a></strong>
+      @tomo_ttc ・ <a href="#" data-todo>7時間前</a>
+      
+    </div>
+    
+    <div class="body">それは見逃せない</div>
+    <div class="actions">
+      <button class="">
+  ♡ 0
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+  </div>
+  
+</div>
+  </div>
+  
+</div>
+<div class="thread" id="thread-13">
+  <article class="post" id="post-13">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>9時間前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #3B82F6">月城アオイ</a>
+      
+    </div>
+    
+    <div class="body">アオイちゃんの作詞曲、歌詞カード読みながら聴くと泣ける <a href="#" data-todo>#ミルキーステラ</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-12">
+  <article class="post" id="post-12">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>10時間前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">明日はミルステの握手会！手紙書き終わった <a href="#" data-todo>#ミルキーステラ</a> <a href="#explore-tag">#握手会</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 4
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-11">
+  <article class="post" id="post-11">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">加</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>加藤けんた</a></strong>
+      @kenta_k ・ <a href="#" data-todo>1日前</a>
+      
+    </div>
+    
+    <div class="body">切り抜き動画、今日は3本上げました。みんな見てね</div>
+    <div class="actions">
+      <button class="">
+  ♡ 0
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-10">
+  <article class="post" id="post-10">
+  <a href="#" data-todo><span class="avatar" style="background: #06B6D4; border-color: #06B6D433">中</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>中野りん</a></strong>
+      @rin_n ・ <a href="#" data-todo>1日前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #06B6D4">ミュウ</a>
+      
+    </div>
+    
+    <div class="body">ミュウちゃんの初配信のアーカイブ見た。声かわいすぎる <a href="#" data-todo>#ミュウ配信</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-9">
+  <article class="post" id="post-9">
+  <a href="#" data-todo><span class="avatar" style="background: #FF4FA3; border-color: #FF4FA333">高</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>高木はる</a></strong>
+      @haru_t ・ <a href="#" data-todo>2日前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #22A06B">朝比奈レン</a>
+      
+    </div>
+    
+    <div class="body">朝比奈レンの舞台、千秋楽おめでとうございます <a href="#" data-todo>#朝比奈レン</a> <a href="#" data-todo>#千秋楽</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-8">
+  <article class="post" id="post-8">
+  <a href="#" data-todo><span class="avatar" style="background: #FF4FA3; border-color: #FF4FA333">高</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>高木はる</a></strong>
+      @haru_t ・ <a href="#" data-todo>2日前</a>
+      
+    </div>
+    
+    <div class="body">今週の推し活予定：月曜配信、水曜舞台、土曜ライブ。体がもうひとつほしい</div>
+    <div class="actions">
+      <button class="">
+  ♡ 0
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-7">
+  <article class="post" id="post-7">
+  <a href="#" data-todo><span class="avatar" style="background: #FF4FA3; border-color: #FF4FA333">小</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>小川なな</a></strong>
+      @nana_o ・ <a href="#" data-todo>3日前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #FF4FA3">魔法少女リリィ</a>
+      
+    </div>
+    
+    <div class="body">リリィの劇場版、入場特典2週目はアクスタらしい <a href="#" data-todo>#リリカルリリィ</a> <a href="#" data-todo>#劇場版</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-5">
+  <article class="post" id="post-5">
+  <a href="#" data-todo><span class="avatar" style="background: #6B4FBB; border-color: #6B4FBB33">森</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>森田りょう</a></strong>
+      @ryo_m ・ <a href="#" data-todo>4日前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #6B4FBB">Night Owls</a>
+      
+    </div>
+    
+    <div class="body">Night Owlsツアー初日、セトリ最高だった… <a href="#" data-todo>#NightOwlsツアー</a> <a href="#" data-todo>#参戦記録</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 3
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+    </div>
+  </div>
+</article>
+  
+  <div class="replies">
+    
+<div class="thread" id="thread-6">
+  <article class="post" id="post-6">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>3日前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #6B4FBB">Night Owls</a>
+      
+    </div>
+    
+    <div class="body">初日行けた人うらやましい！ <a href="#" data-todo>#NightOwlsツアー</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+  </div>
+  
+</div>
+<div class="thread" id="thread-4">
+  <article class="post" id="post-4">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">佐</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>佐々木とも</a></strong>
+      @tomo_ttc ・ <a href="#" data-todo>4日前</a>
+      
+      <a class="tag" href="#oshi-3" style="background: #FF7A45">狐火こん</a>
+      
+    </div>
+    
+    <div class="body">歌枠アーカイブ3周した。高音の伸びがすごい <a href="#" data-todo>#こん歌枠</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-3">
+  <article class="post" id="post-3">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">加</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>加藤けんた</a></strong>
+      @kenta_k ・ <a href="#" data-todo>5日前</a>
+      
+      <a class="tag" href="#oshi-3" style="background: #FF7A45">狐火こん</a>
+      
+    </div>
+    
+    <div class="body">今夜22時から狐火こんちゃん歌枠！ <a href="#" data-todo>#こん歌枠</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 3
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+<div class="thread" id="thread-1">
+  <article class="post" id="post-1">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>6日前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">ミルステ新曲のMV公開！ルナちゃんのソロパートが天才すぎる <a href="#" data-todo>#ミルキーステラ</a> <a href="#" data-todo>#新曲</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 3
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article>
+  
+  <div class="replies">
+    
+<div class="thread" id="thread-2">
+  <article class="post" id="post-2">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>5日前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">わかる、サビ前の表情管理が完璧 <a href="#" data-todo>#ミルキーステラ</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+  </div>
+  
+</div>
+</section>
+
+  </section>
+<section id="post-15" data-page data-logged="1" hidden>
+<!-- 投稿詳細 -->
+    
+<p><a href="#home">← ホームへ</a></p>
+
+
+<div class="thread" id="thread-14">
+  <article class="post" id="post-14">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">佐</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>佐々木とも</a></strong>
+      @tomo_ttc ・ <a href="#" data-todo>8時間前</a>
+      
+      <a class="tag" href="#oshi-3" style="background: #FF7A45">狐火こん</a>
+      
+    </div>
+    
+    <div class="body">課題終わったのでこんちゃんの配信見ます <a href="#" data-todo>#こん歌枠</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+    </div>
+  </div>
+</article>
+  
+  <div class="replies">
+    
+<div class="thread" id="thread-15">
+  <article class="post current" id="post-15">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">加</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>加藤けんた</a></strong>
+      @kenta_k ・ <a href="#post-15">7時間前</a>
+      
+      <a class="tag" href="#oshi-3" style="background: #FF7A45">狐火こん</a>
+      
+    </div>
+    
+    <div class="body"><a href="#" data-todo>@tomo_ttc</a> おつかれさま！今日の歌枠は新曲あるらしいよ</div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#post-15">💬 1</a>
+      
+    </div>
+  </div>
+</article>
+  
+  <div class="replies">
+    
+<div class="thread" id="thread-16">
+  <article class="post" id="post-16">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">佐</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>佐々木とも</a></strong>
+      @tomo_ttc ・ <a href="#" data-todo>7時間前</a>
+      
+    </div>
+    
+    <div class="body">それは見逃せない</div>
+    <div class="actions">
+      <button class="">
+  ♡ 0
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+  
+</div>
+  </div>
+  
+</div>
+  </div>
+  
+</div>
+<h4 style="margin-top:1.5rem">@kenta_k さんの投稿に返信</h4>
+<form class="compose">
+  <textarea name="body" rows="3" maxlength="280" required placeholder="@kenta_k に返信"
+           ></textarea>
+  <input type="hidden" name="next_url" value="/posts/15">
+  <input type="hidden" name="reply_to" value="15">
+  <footer>
+    <select name="oshi_id" aria-label="推しタグ">
+      <option value="">推しタグなし</option>
+      <option value="1">星宮ルナ</option><option value="2">月城アオイ</option>
+    </select>
+    <span class="counter">0 / 280</span>
+    <button type="submit">返信</button>
+  </footer>
+</form>
+
+  </section>
+<section id="user-yui_a" data-page data-logged="1" hidden>
+<!-- プロフィール（自分） -->
+    
+<article>
+  <div style="display:flex; gap:1rem; align-items:center">
+    <span class="avatar big" style="background: #F5B700; border-color: #F5B70033">青</span>
+    <div>
+      <h3 style="margin:0">青山ゆい</h3>
+      <span class="muted">@yui_a ・ 2026年11月から利用</span>
+    </div>
+  </div>
+  <p style="margin-top:.8rem">ルナちゃん一筋5年目。ライブ遠征が生きがい。</p>
+  <p>
+    
+    <a class="tag" href="#oshi-1" style="background: #F5B700">⭐ 星宮ルナ</a>
+    
+    <a class="tag" href="#" data-todo style="background: #3B82F6">月城アオイ</a>
+    
+  </p>
+  <div id="follow-box">
+  <div class="stats">
+    <a href="#user-yui_a"><strong>4</strong> 投稿</a>
+    <a href="#user-yui_a-following"><strong>2</strong> フォロー中</a>
+    <a href="#user-yui_a-followers"><strong>4</strong> フォロワー</a>
+    
+  </div>
+  
+</div>
+</article>
+<div class="tabs">
+  <a href="#user-yui_a" aria-current="page">投稿</a>
+  <a href="#user-yui_a-likes" >いいね</a>
+  <a href="#user-yui_a-following" >フォロー中</a>
+  <a href="#user-yui_a-followers" >フォロワー</a>
+</div>
+
+  <article class="post" id="post-28">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>10分前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">握手会終わった…ルナちゃん名前覚えててくれた😭 <a href="#explore-tag">#握手会</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 5
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-21">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>3時間前</a>
+      
+    </div>
+    
+    <div class="body">推し活の出費を家計簿アプリで管理し始めた。見たら負け</div>
+    <div class="actions">
+      <button class="">
+  ♡ 4
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-12">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>10時間前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">明日はミルステの握手会！手紙書き終わった <a href="#" data-todo>#ミルキーステラ</a> <a href="#explore-tag">#握手会</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 4
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-1">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>6日前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">ミルステ新曲のMV公開！ルナちゃんのソロパートが天才すぎる <a href="#" data-todo>#ミルキーステラ</a> <a href="#" data-todo>#新曲</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 3
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article>
+
+
+  </section>
+<section id="user-yui_a-following" data-page data-logged="1" hidden>
+<!-- プロフィール（フォロー中） -->
+    
+<article>
+  <div style="display:flex; gap:1rem; align-items:center">
+    <span class="avatar big" style="background: #F5B700; border-color: #F5B70033">青</span>
+    <div>
+      <h3 style="margin:0">青山ゆい</h3>
+      <span class="muted">@yui_a ・ 2026年11月から利用</span>
+    </div>
+  </div>
+  <p style="margin-top:.8rem">ルナちゃん一筋5年目。ライブ遠征が生きがい。</p>
+  <p>
+    
+    <a class="tag" href="#oshi-1" style="background: #F5B700">⭐ 星宮ルナ</a>
+    
+    <a class="tag" href="#" data-todo style="background: #3B82F6">月城アオイ</a>
+    
+  </p>
+  <div id="follow-box">
+  <div class="stats">
+    <a href="#user-yui_a"><strong>4</strong> 投稿</a>
+    <a href="#user-yui_a-following"><strong>2</strong> フォロー中</a>
+    <a href="#user-yui_a-followers"><strong>4</strong> フォロワー</a>
+    
+  </div>
+  
+</div>
+</article>
+<div class="tabs">
+  <a href="#user-yui_a" >投稿</a>
+  <a href="#user-yui_a-likes" >いいね</a>
+  <a href="#user-yui_a-following" aria-current="page">フォロー中</a>
+  <a href="#user-yui_a-followers" >フォロワー</a>
+</div>
+
+  
+  <div class="row">
+    <span class="avatar" style="background: #9ca3af; border-color: #d1d5db33">高</span>
+    <div class="grow"><a href="#" data-todo><strong>高木はる</strong></a> <span class="muted">@haru_t</span><br>
+      <span class="muted">いわゆるDD。推しは増えるもの。</span></div>
+  </div>
+  
+  <div class="row">
+    <span class="avatar" style="background: #9ca3af; border-color: #d1d5db33">井</span>
+    <div class="grow"><a href="#user-shun_i"><strong>井上しゅん</strong></a> <span class="muted">@shun_i</span><br>
+      <span class="muted">ミルステとNight Owls。現場で会いましょう。</span></div>
+  </div>
+  
+
+
+  </section>
+<section id="user-yui_a-followers" data-page data-logged="1" hidden>
+<!-- プロフィール（フォロワー） -->
+    
+<article>
+  <div style="display:flex; gap:1rem; align-items:center">
+    <span class="avatar big" style="background: #F5B700; border-color: #F5B70033">青</span>
+    <div>
+      <h3 style="margin:0">青山ゆい</h3>
+      <span class="muted">@yui_a ・ 2026年11月から利用</span>
+    </div>
+  </div>
+  <p style="margin-top:.8rem">ルナちゃん一筋5年目。ライブ遠征が生きがい。</p>
+  <p>
+    
+    <a class="tag" href="#oshi-1" style="background: #F5B700">⭐ 星宮ルナ</a>
+    
+    <a class="tag" href="#" data-todo style="background: #3B82F6">月城アオイ</a>
+    
+  </p>
+  <div id="follow-box">
+  <div class="stats">
+    <a href="#user-yui_a"><strong>4</strong> 投稿</a>
+    <a href="#user-yui_a-following"><strong>2</strong> フォロー中</a>
+    <a href="#user-yui_a-followers"><strong>4</strong> フォロワー</a>
+    
+  </div>
+  
+</div>
+</article>
+<div class="tabs">
+  <a href="#user-yui_a" >投稿</a>
+  <a href="#user-yui_a-likes" >いいね</a>
+  <a href="#user-yui_a-following" >フォロー中</a>
+  <a href="#user-yui_a-followers" aria-current="page">フォロワー</a>
+</div>
+
+  
+  <div class="row">
+    <span class="avatar" style="background: #9ca3af; border-color: #d1d5db33">森</span>
+    <div class="grow"><a href="#" data-todo><strong>森田りょう</strong></a> <span class="muted">@ryo_m</span><br>
+      <span class="muted">Night Owlsのライブに行くために働いている。</span></div>
+  </div>
+  
+  <div class="row">
+    <span class="avatar" style="background: #9ca3af; border-color: #d1d5db33">佐</span>
+    <div class="grow"><a href="#" data-todo><strong>佐々木とも</strong></a> <span class="muted">@tomo_ttc</span><br>
+      <span class="muted">データサイエンス勉強中。こんちゃんに癒やされてる。</span></div>
+  </div>
+  
+  <div class="row">
+    <span class="avatar" style="background: #9ca3af; border-color: #d1d5db33">高</span>
+    <div class="grow"><a href="#" data-todo><strong>高木はる</strong></a> <span class="muted">@haru_t</span><br>
+      <span class="muted">いわゆるDD。推しは増えるもの。</span></div>
+  </div>
+  
+  <div class="row">
+    <span class="avatar" style="background: #9ca3af; border-color: #d1d5db33">井</span>
+    <div class="grow"><a href="#user-shun_i"><strong>井上しゅん</strong></a> <span class="muted">@shun_i</span><br>
+      <span class="muted">ミルステとNight Owls。現場で会いましょう。</span></div>
+  </div>
+  
+
+
+  </section>
+<section id="user-yui_a-likes" data-page data-logged="1" hidden>
+<!-- プロフィール（いいね） -->
+    
+<article>
+  <div style="display:flex; gap:1rem; align-items:center">
+    <span class="avatar big" style="background: #F5B700; border-color: #F5B70033">青</span>
+    <div>
+      <h3 style="margin:0">青山ゆい</h3>
+      <span class="muted">@yui_a ・ 2026年11月から利用</span>
+    </div>
+  </div>
+  <p style="margin-top:.8rem">ルナちゃん一筋5年目。ライブ遠征が生きがい。</p>
+  <p>
+    
+    <a class="tag" href="#oshi-1" style="background: #F5B700">⭐ 星宮ルナ</a>
+    
+    <a class="tag" href="#" data-todo style="background: #3B82F6">月城アオイ</a>
+    
+  </p>
+  <div id="follow-box">
+  <div class="stats">
+    <a href="#user-yui_a"><strong>4</strong> 投稿</a>
+    <a href="#user-yui_a-following"><strong>2</strong> フォロー中</a>
+    <a href="#user-yui_a-followers"><strong>4</strong> フォロワー</a>
+    
+  </div>
+  
+</div>
+</article>
+<div class="tabs">
+  <a href="#user-yui_a" >投稿</a>
+  <a href="#user-yui_a-likes" aria-current="page">いいね</a>
+  <a href="#user-yui_a-following" >フォロー中</a>
+  <a href="#user-yui_a-followers" >フォロワー</a>
+</div>
+
+  <article class="post" id="post-26">
+  <a href="#" data-todo><span class="avatar" style="background: #6B4FBB; border-color: #6B4FBB33">森</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>森田りょう</a></strong>
+      @ryo_m ・ <a href="#" data-todo>45分前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #6B4FBB">Night Owls</a>
+      
+    </div>
+    
+    <div class="body">Night Owlsの新曲、ラジオで初解禁されるらしい <a href="#" data-todo>#NightOwlsツアー</a> <a href="#" data-todo>#新曲</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-23">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>2時間前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">握手会の整理券ゲット！ <a href="#explore-tag">#握手会</a> <a href="#" data-todo>#ミルキーステラ</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-22">
+  <a href="#" data-todo><span class="avatar" style="background: #FF4FA3; border-color: #FF4FA333">高</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>高木はる</a></strong>
+      @haru_t ・ <a href="#" data-todo>2時間前</a>
+      
+    </div>
+    
+    <div class="meta">↩ <a href="#" data-todo>@yui_a への返信</a></div>
+    
+    <div class="body">見たら負けは名言</div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-18">
+  <a href="#" data-todo><span class="avatar" style="background: #FF4FA3; border-color: #FF4FA333">小</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>小川なな</a></strong>
+      @nana_o ・ <a href="#" data-todo>6時間前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #FF4FA3">魔法少女リリィ</a>
+      
+    </div>
+    
+    <div class="body">劇場版リリィ、2回目見てきた。最後の変身シーンで毎回泣く <a href="#" data-todo>#リリカルリリィ</a> <a href="#" data-todo>#劇場版</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-17">
+  <a href="#" data-todo><span class="avatar" style="background: #6B4FBB; border-color: #6B4FBB33">森</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>森田りょう</a></strong>
+      @ryo_m ・ <a href="#" data-todo>7時間前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #6B4FBB">Night Owls</a>
+      
+    </div>
+    
+    <div class="body">ツアー2日目も参戦。アンコールで新曲やった！ <a href="#" data-todo>#NightOwlsツアー</a> <a href="#" data-todo>#参戦記録</a> <a href="#" data-todo>#新曲</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 3
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-13">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>9時間前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #3B82F6">月城アオイ</a>
+      
+    </div>
+    
+    <div class="body">アオイちゃんの作詞曲、歌詞カード読みながら聴くと泣ける <a href="#" data-todo>#ミルキーステラ</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-7">
+  <a href="#" data-todo><span class="avatar" style="background: #FF4FA3; border-color: #FF4FA333">小</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>小川なな</a></strong>
+      @nana_o ・ <a href="#" data-todo>3日前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #FF4FA3">魔法少女リリィ</a>
+      
+    </div>
+    
+    <div class="body">リリィの劇場版、入場特典2週目はアクスタらしい <a href="#" data-todo>#リリカルリリィ</a> <a href="#" data-todo>#劇場版</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-5">
+  <a href="#" data-todo><span class="avatar" style="background: #6B4FBB; border-color: #6B4FBB33">森</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>森田りょう</a></strong>
+      @ryo_m ・ <a href="#" data-todo>4日前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #6B4FBB">Night Owls</a>
+      
+    </div>
+    
+    <div class="body">Night Owlsツアー初日、セトリ最高だった… <a href="#" data-todo>#NightOwlsツアー</a> <a href="#" data-todo>#参戦記録</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 3
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-2">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>5日前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="meta">↩ <a href="#" data-todo>@yui_a への返信</a></div>
+    
+    <div class="body">わかる、サビ前の表情管理が完璧 <a href="#" data-todo>#ミルキーステラ</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+
+
+  </section>
+<section id="user-shun_i" data-page data-logged="1" hidden>
+<!-- プロフィール（他のユーザー） -->
+    
+<article>
+  <div style="display:flex; gap:1rem; align-items:center">
+    <span class="avatar big" style="background: #F5B700; border-color: #F5B70033">井</span>
+    <div>
+      <h3 style="margin:0">井上しゅん</h3>
+      <span class="muted">@shun_i ・ 2026年11月から利用</span>
+    </div>
+  </div>
+  <p style="margin-top:.8rem">ミルステとNight Owls。現場で会いましょう。</p>
+  <p>
+    
+    <a class="tag" href="#oshi-1" style="background: #F5B700">⭐ 星宮ルナ</a>
+    
+    <a class="tag" href="#" data-todo style="background: #6B4FBB">Night Owls</a>
+    
+  </p>
+  <div id="follow-box">
+  <div class="stats">
+    <a href="#" data-todo><strong>4</strong> 投稿</a>
+    <a href="#" data-todo><strong>3</strong> フォロー中</a>
+    <a href="#" data-todo><strong>3</strong> フォロワー</a>
+    <span class="muted">フォローされています</span>
+  </div>
+  
+  <button class="small outline" style="margin-top:.6rem"
+         >
+    フォロー中
+  </button>
+  
+</div>
+</article>
+<div class="tabs">
+  <a href="#" data-todo aria-current="page">投稿</a>
+  <a href="#" data-todo >いいね</a>
+  <a href="#" data-todo >フォロー中</a>
+  <a href="#" data-todo >フォロワー</a>
+</div>
+
+  <article class="post" id="post-23">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>2時間前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">握手会の整理券ゲット！ <a href="#explore-tag">#握手会</a> <a href="#" data-todo>#ミルキーステラ</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-13">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>9時間前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #3B82F6">月城アオイ</a>
+      
+    </div>
+    
+    <div class="body">アオイちゃんの作詞曲、歌詞カード読みながら聴くと泣ける <a href="#" data-todo>#ミルキーステラ</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-6">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>3日前</a>
+      
+      <a class="tag" href="#" data-todo style="background: #6B4FBB">Night Owls</a>
+      
+    </div>
+    
+    <div class="meta">↩ <a href="#" data-todo>@ryo_m への返信</a></div>
+    
+    <div class="body">初日行けた人うらやましい！ <a href="#" data-todo>#NightOwlsツアー</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-2">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>5日前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="meta">↩ <a href="#" data-todo>@yui_a への返信</a></div>
+    
+    <div class="body">わかる、サビ前の表情管理が完璧 <a href="#" data-todo>#ミルキーステラ</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+
+
+  </section>
+<section id="oshis" data-page data-logged="1" hidden>
+<!-- 推しを探す -->
+    
+<h2>推しを探す</h2>
+
+<details >
+  <summary role="button" class="outline">推しを追加する</summary>
+  <form>
+    
+<div class="oshi-picker">
+  <label>推しの名前
+    <input name="oshi_name" maxlength="50" autocomplete="off" required
+           placeholder="例：星宮ルナ"
+          >
+  </label>
+  <div class="suggest"></div>
+</div>
+    <button type="submit">推しに追加</button>
+  </form>
+</details>
+<div class="tabs">
+  <a href="#oshis" aria-current="page">すべて</a>
+  
+  <a href="#" data-todo >アイドル</a>
+  
+  <a href="#" data-todo >VTuber</a>
+  
+  <a href="#" data-todo >バンド</a>
+  
+  <a href="#" data-todo >俳優</a>
+  
+  <a href="#" data-todo >キャラクター</a>
+  
+</div>
+<p class="muted">推している人の多い順。「今週」は直近7日間に推しタグ付きで投稿された件数。</p>
+
+<article class="oshi-card" style="border-left-color: #FF7A45; padding: .8rem 1rem; margin-bottom: .8rem">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem">
+    <div>
+      <a href="#oshi-3"><strong>1. 狐火こん</strong></a>
+      <br>
+      <span class="muted">VTuber</span>
+    </div>
+    <div class="muted" style="text-align:right; white-space:nowrap">ファン 3 人<br>今週 6 投稿</div>
+  </div>
+</article>
+
+<article class="oshi-card" style="border-left-color: #F5B700; padding: .8rem 1rem; margin-bottom: .8rem">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem">
+    <div>
+      <a href="#oshi-1"><strong>2. 星宮ルナ</strong></a>
+      <span class="tag" style="background:#F5B700">推し</span><br>
+      <span class="muted">アイドル ・ ミルキーステラ</span>
+    </div>
+    <div class="muted" style="text-align:right; white-space:nowrap">ファン 3 人<br>今週 5 投稿</div>
+  </div>
+</article>
+
+<article class="oshi-card" style="border-left-color: #6B4FBB; padding: .8rem 1rem; margin-bottom: .8rem">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem">
+    <div>
+      <a href="#" data-todo><strong>3. Night Owls</strong></a>
+      <br>
+      <span class="muted">バンド</span>
+    </div>
+    <div class="muted" style="text-align:right; white-space:nowrap">ファン 3 人<br>今週 4 投稿</div>
+  </div>
+</article>
+
+<article class="oshi-card" style="border-left-color: #FF4FA3; padding: .8rem 1rem; margin-bottom: .8rem">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem">
+    <div>
+      <a href="#" data-todo><strong>4. 魔法少女リリィ</strong></a>
+      <br>
+      <span class="muted">キャラクター ・ リリカル☆リリィ</span>
+    </div>
+    <div class="muted" style="text-align:right; white-space:nowrap">ファン 2 人<br>今週 3 投稿</div>
+  </div>
+</article>
+
+<article class="oshi-card" style="border-left-color: #06B6D4; padding: .8rem 1rem; margin-bottom: .8rem">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem">
+    <div>
+      <a href="#" data-todo><strong>5. ミュウ</strong></a>
+      <br>
+      <span class="muted">VTuber ・ ネオンライブ</span>
+    </div>
+    <div class="muted" style="text-align:right; white-space:nowrap">ファン 2 人<br>今週 2 投稿</div>
+  </div>
+</article>
+
+<article class="oshi-card" style="border-left-color: #3B82F6; padding: .8rem 1rem; margin-bottom: .8rem">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem">
+    <div>
+      <a href="#" data-todo><strong>6. 月城アオイ</strong></a>
+      <span class="tag" style="background:#3B82F6">推し</span><br>
+      <span class="muted">アイドル ・ ミルキーステラ</span>
+    </div>
+    <div class="muted" style="text-align:right; white-space:nowrap">ファン 1 人<br>今週 1 投稿</div>
+  </div>
+</article>
+
+<article class="oshi-card" style="border-left-color: #22A06B; padding: .8rem 1rem; margin-bottom: .8rem">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem">
+    <div>
+      <a href="#" data-todo><strong>7. 朝比奈レン</strong></a>
+      <br>
+      <span class="muted">俳優</span>
+    </div>
+    <div class="muted" style="text-align:right; white-space:nowrap">ファン 1 人<br>今週 1 投稿</div>
+  </div>
+</article>
+
+
+  </section>
+<section id="oshi-1" data-page data-logged="1" hidden>
+<!-- 推しページ -->
+    
+<article class="oshi-card" style="border-left-color: #F5B700">
+  <hgroup>
+    <h2 style="color: #F5B700">星宮ルナ</h2>
+    <p>アイドル ・ ミルキーステラ</p>
+  </hgroup>
+  <p>ミルキーステラのセンター。歌とダンスで会場を照らす。</p>
+  <p class="muted">@yui_a さんが 2026-11-19 に登録</p>
+  <div id="oshi-box">
+  <p><strong>3</strong> 人が推しています</p>
+  
+  <p>⭐ 最推し・推して 1900 日目（2021-10-05〜）</p>
+  <div style="display:flex; gap:.5rem">
+    
+    <button class="small outline secondary"
+           >推しから外す</button>
+  </div>
+  
+</div>
+</article>
+<details>
+  <summary>この推しのファン（3人）</summary>
+  
+  <div class="row">
+    <div class="grow"><a href="#user-yui_a">青山ゆい</a> <span class="muted">@yui_a</span></div>
+    <span class="muted">⭐ 最推し・2021-10-05〜</span>
+  </div>
+  
+  <div class="row">
+    <div class="grow"><a href="#user-shun_i">井上しゅん</a> <span class="muted">@shun_i</span></div>
+    <span class="muted">⭐ 最推し・2025-04-27〜</span>
+  </div>
+  
+  <div class="row">
+    <div class="grow"><a href="#" data-todo>高木はる</a> <span class="muted">@haru_t</span></div>
+    <span class="muted">2026-02-21〜</span>
+  </div>
+  
+</details>
+<h4>「星宮ルナ」タグの投稿</h4>
+<article class="post" id="post-28">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>10分前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">握手会終わった…ルナちゃん名前覚えててくれた😭 <a href="#explore-tag">#握手会</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 5
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-23">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>2時間前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">握手会の整理券ゲット！ <a href="#explore-tag">#握手会</a> <a href="#" data-todo>#ミルキーステラ</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-12">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>10時間前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">明日はミルステの握手会！手紙書き終わった <a href="#" data-todo>#ミルキーステラ</a> <a href="#explore-tag">#握手会</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 4
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-2">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>5日前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="meta">↩ <a href="#" data-todo>@yui_a への返信</a></div>
+    
+    <div class="body">わかる、サビ前の表情管理が完璧 <a href="#" data-todo>#ミルキーステラ</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-1">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>6日前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">ミルステ新曲のMV公開！ルナちゃんのソロパートが天才すぎる <a href="#" data-todo>#ミルキーステラ</a> <a href="#" data-todo>#新曲</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 3
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article>
+
+  </section>
+<section id="oshi-3" data-page data-logged="1" hidden>
+<!-- 推しページ（未登録の推し） -->
+    
+<article class="oshi-card" style="border-left-color: #FF7A45">
+  <hgroup>
+    <h2 style="color: #FF7A45">狐火こん</h2>
+    <p>VTuber</p>
+  </hgroup>
+  <p>ゲーム実況と歌枠が人気の個人勢VTuber。</p>
+  <p class="muted">@kenta_k さんが 2026-11-21 に登録</p>
+  <div id="oshi-box">
+  <p><strong>3</strong> 人が推しています</p>
+  
+  <button class="small">推しに登録する</button>
+  
+</div>
+</article>
+<details>
+  <summary>この推しのファン（3人）</summary>
+  
+  <div class="row">
+    <div class="grow"><a href="#" data-todo>加藤けんた</a> <span class="muted">@kenta_k</span></div>
+    <span class="muted">⭐ 最推し・2024-07-01〜</span>
+  </div>
+  
+  <div class="row">
+    <div class="grow"><a href="#" data-todo>佐々木とも</a> <span class="muted">@tomo_ttc</span></div>
+    <span class="muted">⭐ 最推し・2026-04-12〜</span>
+  </div>
+  
+  <div class="row">
+    <div class="grow"><a href="#" data-todo>高木はる</a> <span class="muted">@haru_t</span></div>
+    <span class="muted">2026-06-01〜</span>
+  </div>
+  
+</details>
+<h4>「狐火こん」タグの投稿</h4>
+<article class="post" id="post-25">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">佐</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>佐々木とも</a></strong>
+      @tomo_ttc ・ <a href="#" data-todo>1時間前</a>
+      
+      <a class="tag" href="#oshi-3" style="background: #FF7A45">狐火こん</a>
+      
+    </div>
+    
+    <div class="meta">↩ <a href="#" data-todo>@kenta_k への返信</a></div>
+    
+    <div class="body">新曲リリース決定おめでとう！ <a href="#" data-todo>#こん歌枠</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-24">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">加</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>加藤けんた</a></strong>
+      @kenta_k ・ <a href="#" data-todo>1時間前</a>
+      
+      <a class="tag" href="#oshi-3" style="background: #FF7A45">狐火こん</a>
+      
+    </div>
+    
+    <div class="body">こん歌枠の新曲、来週配信リリースだって！ <a href="#" data-todo>#こん歌枠</a> <a href="#" data-todo>#新曲</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 4
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-15">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">加</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>加藤けんた</a></strong>
+      @kenta_k ・ <a href="#post-15">7時間前</a>
+      
+      <a class="tag" href="#oshi-3" style="background: #FF7A45">狐火こん</a>
+      
+    </div>
+    
+    <div class="meta">↩ <a href="#" data-todo>@tomo_ttc への返信</a></div>
+    
+    <div class="body"><a href="#" data-todo>@tomo_ttc</a> おつかれさま！今日の歌枠は新曲あるらしいよ</div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#post-15">💬 1</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-14">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">佐</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>佐々木とも</a></strong>
+      @tomo_ttc ・ <a href="#" data-todo>8時間前</a>
+      
+      <a class="tag" href="#oshi-3" style="background: #FF7A45">狐火こん</a>
+      
+    </div>
+    
+    <div class="body">課題終わったのでこんちゃんの配信見ます <a href="#" data-todo>#こん歌枠</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#" data-todo>💬 1</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-4">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">佐</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>佐々木とも</a></strong>
+      @tomo_ttc ・ <a href="#" data-todo>4日前</a>
+      
+      <a class="tag" href="#oshi-3" style="background: #FF7A45">狐火こん</a>
+      
+    </div>
+    
+    <div class="body">歌枠アーカイブ3周した。高音の伸びがすごい <a href="#" data-todo>#こん歌枠</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 1
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-3">
+  <a href="#" data-todo><span class="avatar" style="background: #FF7A45; border-color: #FF7A4533">加</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#" data-todo>加藤けんた</a></strong>
+      @kenta_k ・ <a href="#" data-todo>5日前</a>
+      
+      <a class="tag" href="#oshi-3" style="background: #FF7A45">狐火こん</a>
+      
+    </div>
+    
+    <div class="body">今夜22時から狐火こんちゃん歌枠！ <a href="#" data-todo>#こん歌枠</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 3
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article>
+
+  </section>
+<section id="explore" data-page data-logged="1" hidden>
+<!-- 見つける -->
+    
+
+<input type="search" name="q" value="" placeholder="キーワード、または #タグ で検索"
+      
+      >
+<section id="results">
+  
+</section>
+<div class="grid">
+  <section>
+    <h4>トレンド（24時間）</h4>
+    
+    <div class="row">
+      <span class="muted">1</span>
+      <div class="grow"><a href="#explore-tag">#握手会</a></div>
+      <span class="muted">3 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">2</span>
+      <div class="grow"><a href="#" data-todo>#新曲</a></div>
+      <span class="muted">3 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">3</span>
+      <div class="grow"><a href="#" data-todo>#こん歌枠</a></div>
+      <span class="muted">3 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">4</span>
+      <div class="grow"><a href="#" data-todo>#ミルキーステラ</a></div>
+      <span class="muted">3 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">5</span>
+      <div class="grow"><a href="#" data-todo>#NightOwlsツアー</a></div>
+      <span class="muted">2 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">6</span>
+      <div class="grow"><a href="#" data-todo>#劇場版</a></div>
+      <span class="muted">2 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">7</span>
+      <div class="grow"><a href="#" data-todo>#ミュウ配信</a></div>
+      <span class="muted">1 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">8</span>
+      <div class="grow"><a href="#" data-todo>#リリカルリリィ</a></div>
+      <span class="muted">1 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">9</span>
+      <div class="grow"><a href="#" data-todo>#参戦記録</a></div>
+      <span class="muted">1 件</span>
+    </div>
+    
+  </section>
+  <section>
+    <h4>同じ推しのファン</h4>
+    <p class="muted">おすすめできるユーザーはいません。推しを登録してみよう。</p>
+  </section>
+</div>
+
+  </section>
+<section id="explore-tag" data-page data-logged="1" hidden>
+<!-- 見つける（タグ検索） -->
+    
+
+<input type="search" name="q" value="#握手会" placeholder="キーワード、または #タグ で検索"
+      
+      >
+<section id="results">
+  
+  <h4>「#握手会」の検索結果 3 件</h4>
+  <article class="post" id="post-28">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>10分前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">握手会終わった…ルナちゃん名前覚えててくれた😭 <a href="#explore-tag">#握手会</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 5
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-23">
+  <a href="#user-shun_i"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">井</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-shun_i">井上しゅん</a></strong>
+      @shun_i ・ <a href="#" data-todo>2時間前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">握手会の整理券ゲット！ <a href="#explore-tag">#握手会</a> <a href="#" data-todo>#ミルキーステラ</a></div>
+    <div class="actions">
+      <button class="liked">
+  ♥ 2
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+    </div>
+  </div>
+</article><article class="post" id="post-12">
+  <a href="#user-yui_a"><span class="avatar" style="background: #F5B700; border-color: #F5B70033">青</span></a>
+  <div class="content">
+    <div class="meta">
+      <strong><a href="#user-yui_a">青山ゆい</a></strong>
+      @yui_a ・ <a href="#" data-todo>10時間前</a>
+      
+      <a class="tag" href="#oshi-1" style="background: #F5B700">星宮ルナ</a>
+      
+    </div>
+    
+    <div class="body">明日はミルステの握手会！手紙書き終わった <a href="#" data-todo>#ミルキーステラ</a> <a href="#explore-tag">#握手会</a></div>
+    <div class="actions">
+      <button class="">
+  ♡ 4
+</button>
+      <a href="#" data-todo>💬 0</a>
+      
+      <button
+             >削除</button>
+      
+    </div>
+  </div>
+</article>
+  <hr>
+  
+</section>
+<div class="grid">
+  <section>
+    <h4>トレンド（24時間）</h4>
+    
+    <div class="row">
+      <span class="muted">1</span>
+      <div class="grow"><a href="#explore-tag">#握手会</a></div>
+      <span class="muted">3 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">2</span>
+      <div class="grow"><a href="#" data-todo>#新曲</a></div>
+      <span class="muted">3 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">3</span>
+      <div class="grow"><a href="#" data-todo>#こん歌枠</a></div>
+      <span class="muted">3 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">4</span>
+      <div class="grow"><a href="#" data-todo>#ミルキーステラ</a></div>
+      <span class="muted">3 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">5</span>
+      <div class="grow"><a href="#" data-todo>#NightOwlsツアー</a></div>
+      <span class="muted">2 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">6</span>
+      <div class="grow"><a href="#" data-todo>#劇場版</a></div>
+      <span class="muted">2 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">7</span>
+      <div class="grow"><a href="#" data-todo>#ミュウ配信</a></div>
+      <span class="muted">1 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">8</span>
+      <div class="grow"><a href="#" data-todo>#リリカルリリィ</a></div>
+      <span class="muted">1 件</span>
+    </div>
+    
+    <div class="row">
+      <span class="muted">9</span>
+      <div class="grow"><a href="#" data-todo>#参戦記録</a></div>
+      <span class="muted">1 件</span>
+    </div>
+    
+  </section>
+  <section>
+    <h4>同じ推しのファン</h4>
+    <p class="muted">おすすめできるユーザーはいません。推しを登録してみよう。</p>
+  </section>
+</div>
+
+  </section>
+<section id="notifications" data-page data-logged="1" hidden>
+<!-- 通知 -->
+    
+<h2>通知</h2>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>森田りょう</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>握手会終わった…ルナちゃん名前覚えててくれた😭 #握手会</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">1分前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>佐々木とも</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>握手会終わった…ルナちゃん名前覚えててくれた😭 #握手会</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">1分前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>小川なな</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>握手会終わった…ルナちゃん名前覚えててくれた😭 #握手会</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">1分前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>高木はる</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>握手会終わった…ルナちゃん名前覚えててくれた😭 #握手会</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">2分前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#user-shun_i"><strong>井上しゅん</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>握手会終わった…ルナちゃん名前覚えててくれた😭 #握手会</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">5分前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>加藤けんた</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>推し活の出費を家計簿アプリで管理し始めた。見たら負け</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">2時間前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>森田りょう</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>推し活の出費を家計簿アプリで管理し始めた。見たら負け</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">2時間前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">💬</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>高木はる</strong></a> さんが
+    返信しました
+    <br><a class="muted" href="#" data-todo>見たら負けは名言</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">2時間前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#user-shun_i"><strong>井上しゅん</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>推し活の出費を家計簿アプリで管理し始めた。見たら負け</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">2時間前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>高木はる</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>推し活の出費を家計簿アプリで管理し始めた。見たら負け</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">2時間前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>佐々木とも</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>明日はミルステの握手会！手紙書き終わった #ミルキーステラ #握手会</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">9時間前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>森田りょう</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>明日はミルステの握手会！手紙書き終わった #ミルキーステラ #握手会</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">9時間前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>高木はる</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>明日はミルステの握手会！手紙書き終わった #ミルキーステラ #握手会</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">9時間前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#user-shun_i"><strong>井上しゅん</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>明日はミルステの握手会！手紙書き終わった #ミルキーステラ #握手会</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">9時間前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">👤</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>森田りょう</strong></a> さんが
+    あなたをフォローしました
+    
+    
+  </div>
+  <span class="muted" style="white-space:nowrap">10時間前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">👤</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>佐々木とも</strong></a> さんが
+    あなたをフォローしました
+    
+    
+  </div>
+  <span class="muted" style="white-space:nowrap">2日前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">💬</span>
+  <div class="grow">
+    <a href="#user-shun_i"><strong>井上しゅん</strong></a> さんが
+    返信しました
+    <br><a class="muted" href="#" data-todo>わかる、サビ前の表情管理が完璧 #ミルキーステラ</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">5日前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>森田りょう</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>ミルステ新曲のMV公開！ルナちゃんのソロパートが天才すぎる #ミルキーステラ #新曲</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">5日前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>高木はる</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>ミルステ新曲のMV公開！ルナちゃんのソロパートが天才すぎる #ミルキーステラ #新曲</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">5日前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">♥</span>
+  <div class="grow">
+    <a href="#user-shun_i"><strong>井上しゅん</strong></a> さんが
+    あなたの投稿にいいねしました
+    
+    <br><a class="muted" href="#" data-todo>ミルステ新曲のMV公開！ルナちゃんのソロパートが天才すぎる #ミルキーステラ #新曲</a>
+  </div>
+  <span class="muted" style="white-space:nowrap">5日前</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">👤</span>
+  <div class="grow">
+    <a href="#" data-todo><strong>高木はる</strong></a> さんが
+    あなたをフォローしました
+    
+    
+  </div>
+  <span class="muted" style="white-space:nowrap">2026-12-11</span>
+</div>
+
+<div class="row">
+  <span style="font-size:1.3rem">👤</span>
+  <div class="grow">
+    <a href="#user-shun_i"><strong>井上しゅん</strong></a> さんが
+    あなたをフォローしました
+    
+    
+  </div>
+  <span class="muted" style="white-space:nowrap">2026-12-10</span>
+</div>
+
+
+  </section>
+</main>
+<div id="toast" hidden></div>
+
+<script>
+// モック用の最小限の動き：画面切り替え、いいね・フォロー・推し登録の見た目だけの切り替え
+function show() {
+  const id = location.hash.slice(1) || "login";
+  let found = false;
+  document.querySelectorAll("[data-page]").forEach((s) => { s.hidden = s.id !== id; if (s.id === id) found = s; });
+  if (!found) return;
+  document.getElementById("nav-in").style.visibility = found.dataset.logged === "1" ? "visible" : "hidden";
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", show);
+show();
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-todo]");
+  if (a) { e.preventDefault(); toast("モックではこのリンク先は用意していません"); return; }
+  const b = e.target.closest("button, input[type=submit]");
+  if (!b) return;
+  const label = b.textContent.trim();
+  if (b.closest(".actions") && /^[♡♥]/.test(label)) {           // いいね
+    e.preventDefault();
+    const n = parseInt(label.slice(1)) || 0, on = label.startsWith("♡");
+    b.textContent = (on ? "♥ " : "♡ ") + (n + (on ? 1 : -1)); b.classList.toggle("liked", on);
+  } else if (label === "削除") {
+    e.preventDefault(); if (confirm("この投稿を削除しますか？返信やいいねも消えます。")) (b.closest(".thread") || b.closest(".post")).remove();
+  } else if (label === "フォローする" || label === "フォロー中") {
+    e.preventDefault(); const on = label === "フォローする";
+    b.textContent = on ? "フォロー中" : "フォローする"; b.classList.toggle("outline", on);
+  } else if (b.closest("form") && b.closest("form").querySelector("textarea[name=body]")) {  // 投稿
+    e.preventDefault();
+    const ta = b.closest("form").querySelector("textarea");
+    if (!ta.value.trim()) return;
+    const tpl = document.querySelector("#home .post").cloneNode(true);
+    tpl.querySelector(".body").textContent = ta.value;
+    tpl.querySelectorAll(".meta").forEach((m, i) => { if (i > 0) m.remove(); });  // 返信先表示を消す
+    const time = [...tpl.querySelectorAll(".meta a")].find((a) => /前|今/.test(a.textContent));
+    if (time) time.textContent = "たった今";
+    const like = tpl.querySelector(".actions button"); like.textContent = "♡ 0"; like.classList.remove("liked");
+    const tag = tpl.querySelector(".tag"); if (tag) tag.remove();
+    const list = b.closest("section").querySelector("#timeline") || b.closest("form").parentElement;
+    list.prepend(tpl); ta.value = ""; toast("投稿しました（モックのため保存されません）");
+  } else if (b.closest("#oshis form")) {
+    e.preventDefault(); const n = b.closest("form").querySelector("input[name=oshi_name]").value.trim();
+    if (n) toast(`「${n}」を推しに追加しました（モックのため保存されません）`);
+  } else if (b.closest("form") && b.closest("#login")) {
+    e.preventDefault(); location.hash = "home";
+  } else {
+    e.preventDefault(); toast("モックでは見た目だけです");
+  }
+});
+document.addEventListener("input", (e) => {
+  if (e.target.name === "body") e.target.form.querySelector(".counter").textContent = e.target.value.length + " / 280";
+});
+// 推しの名前入力：登録済みの推しから候補を出し、なければ新規登録欄を出す（本番は /oshis/suggest で同じ処理をする）
+const OSHIS = [{"name": "星宮ルナ", "category": "アイドル", "color": "#F5B700", "fans": 3}, {"name": "月城アオイ", "category": "アイドル", "color": "#3B82F6", "fans": 1}, {"name": "狐火こん", "category": "VTuber", "color": "#FF7A45", "fans": 3}, {"name": "Night Owls", "category": "バンド", "color": "#6B4FBB", "fans": 3}, {"name": "魔法少女リリィ", "category": "キャラクター", "color": "#FF4FA3", "fans": 2}, {"name": "朝比奈レン", "category": "俳優", "color": "#22A06B", "fans": 1}, {"name": "ミュウ", "category": "VTuber", "color": "#06B6D4", "fans": 2}];
+const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+document.addEventListener("input", (e) => {
+  if (e.target.name !== "oshi_name") return;
+  const box = e.target.closest(".oshi-picker").querySelector(".suggest");
+  const name = e.target.value.trim();
+  if (!name) { box.innerHTML = ""; return; }
+  const exact = OSHIS.find((o) => o.name === name);
+  if (exact) { box.innerHTML = `<p class="muted">✓ 登録済みの推し「${esc(exact.name)}」（${exact.category}）を選びます。</p>`; return; }
+  const m = OSHIS.filter((o) => o.name.includes(name)).sort((a, b) => b.fans - a.fans).slice(0, 5);
+  box.innerHTML = (m.length ? `<p class="muted" style="margin-bottom:.3rem">もしかして：</p><div style="display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.6rem">` +
+      m.map((o) => `<button type="button" class="small outline" data-pick="${esc(o.name)}"><span style="color:${o.color}">●</span> ${esc(o.name)}（ファン${o.fans}人）</button>`).join("") + `</div>` : "") +
+    `<p class="muted" style="margin-bottom:.3rem">「${esc(name)}」はまだ登録されていません。新しい推しとして登録します。</p>
+     <div class="grid"><label>カテゴリ<select name="new_category">${["アイドル","VTuber","バンド","俳優","キャラクター"].map((c) => `<option>${c}</option>`).join("")}</select></label>
+     <label>イメージカラー<input type="color" name="new_color" value="#ff4fa3"></label></div>`;
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-pick]");
+  if (!b) return;
+  e.stopImmediatePropagation();
+  const i = b.closest(".oshi-picker").querySelector("input");
+  i.value = b.dataset.pick; i.dispatchEvent(new Event("input", { bubbles: true }));
+}, true);
+function toast(text) {
+  const t = document.getElementById("toast"); t.textContent = text; t.hidden = false;
+  clearTimeout(t._timer); t._timer = setTimeout(() => (t.hidden = true), 1800);
+}
+</script>
+</body>
+</html>
