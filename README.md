@@ -9,6 +9,7 @@
 | `main` | 企画・設計 | 画面設計書、機能設計書、モックアップ |
 | `dev` | アプリ担当 | `main` から分岐。FastAPI + htmx のアプリ本体（`app/`）。テーブルはDB担当が作る前提で、正解例と同じテーブル名・列名でSQLを書いている |
 | `db-answer` | DB担当（正答例） | `main` から分岐。ER図、テーブル定義書、CREATE TABLE（`schema.sql`）、デモ用データ（`demo_data.sql`）（`db/`） |
+| `release` | 完成版 | `dev` と `db-answer` をマージした、すべてそろった状態。`app/README.md` の手順でそのまま動かせる |
 
 ## 演習の流れ
 
